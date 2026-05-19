@@ -71,6 +71,7 @@ for i in effects.keys():
 for i in effects.values():
     effects_id.append(i)
 
+
 class PlaceholderEntry(ttk.Entry):
     def __init__(self, master=None, placeholder="", *args, **kwargs):
         super().__init__(master, *args, **kwargs)
@@ -228,12 +229,10 @@ class MinecraftCommandGenerator:
         self.create_attribute_modifier_tab(notebook)
         self.create_tool_tab(notebook)
 
-
-
         # 破坏/放置标签页
         self.create_block_interaction_tab(notebook)
 
-        #食物属性
+        # 食物属性
         self.create_food_tab(notebook)
 
         # 其他组件标签页
@@ -305,7 +304,8 @@ class MinecraftCommandGenerator:
         correct_for_drop_frame = ttk.Frame(checkbox_frame)
         correct_for_drop_frame.pack(fill=tk.X, pady=2)
         self.correct_for_drop_var = tk.BooleanVar(value=True)
-        ttk.Checkbutton(correct_for_drop_frame, text="是否掉落原物品", variable=self.correct_for_drop_var).pack(side=tk.LEFT)
+        ttk.Checkbutton(correct_for_drop_frame, text="是否掉落原物品", variable=self.correct_for_drop_var).pack(
+            side=tk.LEFT)
 
         # 普通方块挖掘速度
         normal_frame = ttk.LabelFrame(tab, text="普通方块挖掘速度", padding=10)
@@ -434,7 +434,6 @@ class MinecraftCommandGenerator:
         search_entry.bind("<KeyRelease>", update_combobox)
 
         return selected_blocks_listbox
-
 
     def create_block_interaction_tab(self, notebook):
         tab = ttk.Frame(notebook)
@@ -708,7 +707,6 @@ class MinecraftCommandGenerator:
                 widget_list.pop(i)
                 break
 
-
     # 添加辅助方法到类中
     def add_block_to_list(self, combobox, listbox):
         block = combobox.get()
@@ -808,7 +806,7 @@ class MinecraftCommandGenerator:
                     value = int(new_value)
                     if value > 0:
                         max_stack_size_entry.config(foreground='black')
-                        if value<100:
+                        if value < 100:
                             return True
                         else:
                             max_stack_size_entry.config(foreground='red')
@@ -915,7 +913,7 @@ class MinecraftCommandGenerator:
 
         vcmd = durability_frame.register(validate_damage_input), '%P'
         damage_entry = ttk.Entry(damage_row, textvariable=self.damage_var, width=8,
-                validate='key', validatecommand=vcmd)
+                                 validate='key', validatecommand=vcmd)
         damage_entry.pack(side=tk.LEFT, padx=5)
 
         # 第二行：最大耐久设置
@@ -932,7 +930,7 @@ class MinecraftCommandGenerator:
         # 最大耐久输入框容器（初始隐藏）
         self.max_durability_input_frame = ttk.Frame(max_durability_row)
         self.max_durability_input_frame.pack(side=tk.LEFT, padx=5)
-        #第三行设置最大堆叠数量
+        # 第三行设置最大堆叠数量
         max_stack_size = ttk.Frame(durability_frame)
         max_stack_size.pack(fill=tk.X, pady=3)
         # "启用定义最大堆叠数量"复选框
@@ -1212,17 +1210,18 @@ class MinecraftCommandGenerator:
                 special_speed = float(self.special_speed_var.get())
                 blocks_str = ",".join([f'"{blocks[b]}"' for b in special_blocks])
                 if self.correct_for_drop_var.get():
-                    tool_components.append(f'rules:[{{blocks:[{blocks_str}],correct_for_drops:true,speed:{special_speed}}}]')
+                    tool_components.append(
+                        f'rules:[{{blocks:[{blocks_str}],correct_for_drops:true,speed:{special_speed}}}]')
                 else:
-                    tool_components.append(f'rules:[{{blocks:[{blocks_str}],correct_for_drops:false,speed:{special_speed}}}]')
+                    tool_components.append(
+                        f'rules:[{{blocks:[{blocks_str}],correct_for_drops:false,speed:{special_speed}}}]')
 
             except ValueError:
                 pass
 
         if tool_components:
             text = ",".join(tool_components)
-            components.append("tool={"+text+"}")
-
+            components.append("tool={" + text + "}")
 
         # 可破坏方块
         can_break_blocks = list(self.can_break_listbox.get(0, tk.END))
@@ -1235,7 +1234,7 @@ class MinecraftCommandGenerator:
         if can_place_on_blocks:
             blocks_str = ",".join([f'"{blocks[b]}"' for b in can_place_on_blocks])
             components.append(f'minecraft:can_place_on={{predicates:[{{blocks:[{blocks_str}]}}] }}')
-        #食物
+        # 食物
         if self.enable_food_var.get():
             food_components = []
 
@@ -1266,7 +1265,6 @@ class MinecraftCommandGenerator:
                             f'using_converts_to:{{id:"{items[replacement_item]}"}}'
                         )
 
-
             # 药水效果
             if self.food_effects:
                 effects_ = []
@@ -1279,7 +1277,7 @@ class MinecraftCommandGenerator:
 
             if food_components:
                 text = ",".join(food_components)
-                components.append("food={"+text+"}")
+                components.append("food={" + text + "}")
 
         # 不可破坏
         if self.unbreakable_var.get():
@@ -1323,12 +1321,11 @@ class MinecraftCommandGenerator:
             try:
                 max_durability = int(self.max_durability_value_var.get())
                 components.append(f"max_damage={max_durability}")
-            except :
+            except:
                 pass
-        #如果启用了定义最大堆叠数量
+        # 如果启用了定义最大堆叠数量
         if self.enable_max_stack_size_var.get():
             components.append(f"max_stack_size={int(self.max_stack_size_value_var.get())}")
-
 
         # 药水效果
         # if self.potion_effect_var.get() and self.potion_effect_var.get() != getattr(self.potion_effect_var,
